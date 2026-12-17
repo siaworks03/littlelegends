@@ -1,0 +1,49 @@
+@font-face{font-family:Vibes;src:url(../assets/fonts/vibes.woff2);font-display:swap}
+@font-face{font-family:Play;font-weight:700;src:url(../assets/fonts/playfair.woff2);font-display:swap}
+@font-face{font-family:Play;font-weight:700;font-style:italic;src:url(../assets/fonts/playfair-italic.woff2);font-display:swap}
+@font-face{font-family:Quick;font-weight:500;src:url(../assets/fonts/quicksand-500.woff2);font-display:swap}
+@font-face{font-family:Quick;font-weight:700;src:url(../assets/fonts/quicksand-700.woff2);font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Quick,system-ui,sans-serif;font-weight:500;color:#2b2850;background:linear-gradient(#f9d5e3,#fdf0f4 50%,#e6f1f8) fixed;overflow-x:hidden}
+main{position:relative;z-index:1;max-width:460px;min-height:100vh;margin:auto;overflow:hidden;text-align:center;background:linear-gradient(#fff,#fff4f8 45%,#fff);box-shadow:0 0 60px #b4235f26}
+.deco{display:block;width:100%}
+.top{-webkit-mask:linear-gradient(#000 65%,transparent);mask:linear-gradient(#000 65%,transparent);animation:drop 1s ease both}
+.bottom{-webkit-mask:linear-gradient(transparent,#000 40%);mask:linear-gradient(transparent,#000 40%);margin-top:-6px}
+header{position:relative;margin-top:-14%;padding:0 20px}
+.hero{width:216px;margin:auto}
+#logo{display:block;width:100%;padding:7px;border:0;border-radius:50%;cursor:pointer;background:linear-gradient(135deg,#a97c35,#f8e3a8 30%,#c59a4d 55%,#fff0c4 75%,#a97c35);box-shadow:0 0 0 7px #fff,0 18px 40px #b4235f45;animation:pop 1s .2s cubic-bezier(.3,1.5,.5,1) both}
+#logo img{display:block;width:100%;border-radius:50%;border:3px solid #fff}
+h1{margin-top:22px;font:400 clamp(3.2rem,17vw,4.3rem)/1.15 Vibes,cursive;padding:0 8px;background:linear-gradient(100deg,#a81e5b 35%,#ea6a9d 50%,#a81e5b 65%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
+.sub{font:italic 700 1.15rem Play,serif;letter-spacing:.05em;font-variant-ligatures:none}
+#tag{display:flex;align-items:center;justify-content:center;gap:12px;min-height:3.4rem;margin-top:6px;font-weight:700;font-size:.95rem;color:#8a6a2f;transition:.4s}
+#tag::before,#tag::after{content:"";flex:0 1 34px;height:1px;background:#c9a15a}
+#tag.out{opacity:0;translate:0 -8px}
+nav{display:grid;gap:13px;padding:12px 22px 0}
+.card{position:relative;overflow:hidden;display:flex;align-items:center;gap:15px;min-height:78px;padding:12px 16px 12px 13px;border-radius:22px;text-align:left;text-decoration:none;color:#fff;background:linear-gradient(120deg,var(--c),color-mix(in srgb,var(--c),#fff 22%));box-shadow:0 14px 24px -12px var(--c),inset 0 1px 0 #fff6;animation:in .7s calc(.35s + var(--i)*.1s) cubic-bezier(.2,.9,.3,1.2) both;transition:translate .25s,scale .2s}
+.card::after{content:"";position:absolute;top:0;bottom:0;left:-90px;width:55px;background:linear-gradient(90deg,#0000,#ffffff55,#0000);transform:skewX(-20deg);animation:shine 6s calc(2s + var(--i)*.3s) infinite}
+.card:hover{translate:0 -3px}.card:active{scale:.97}
+.card:focus-visible,#logo:focus-visible{outline:3px solid #2b2850;outline-offset:5px}
+.ico{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#ffffff26;border:1px solid #ffffff80}
+.ico svg{width:34px;height:34px}
+b{display:block;font:700 1.12rem/1.3 Play,serif}
+small{font-weight:700;font-size:.78rem;opacity:.92}
+i{margin-left:auto;display:flex}
+i svg{width:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.2s infinite alternate}
+ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:28px 20px 14px}
+li{padding:6px 14px;border-radius:30px;background:#fbe7ef;color:#8d1d50;font-weight:700;font-size:.8rem}
+footer{padding:8px 28px;font-size:.84rem;line-height:1.6}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:2}
+.fly{position:absolute;bottom:-30px;color:#d9ad55;animation:rise var(--d) var(--w) linear infinite}
+.bit{position:fixed;z-index:5;pointer-events:none;font-size:18px;color:#d9ad55;animation:burst 1s ease-out forwards}
+.bit:nth-of-type(odd){color:#e0558c}
+#toast{position:fixed;z-index:6;bottom:20px;left:50%;translate:-50%;width:max-content;padding:10px 18px;border-radius:30px;background:#2b2850;color:#fff;opacity:0;pointer-events:none;transition:.3s}
+#toast.on{opacity:1}
+@keyframes sheen{to{background-position:-250% 0}}
+@keyframes drop{from{opacity:0;transform:translateY(-40%)}}
+@keyframes pop{from{opacity:0;scale:.6}}
+@keyframes in{from{opacity:0;transform:translateY(26px)}}
+@keyframes shine{18%,100%{left:120%}}
+@keyframes nudge{to{transform:translateX(4px)}}
+@keyframes rise{20%,80%{opacity:.8}from,to{opacity:0}to{transform:translateY(-110vh) rotate(220deg)}}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}#sky{display:none}}
