@@ -47,3 +47,7 @@ footer{padding:8px 28px;font-size:.84rem;line-height:1.6}
 @keyframes rise{20%,80%{opacity:.8}from,to{opacity:0}to{transform:translateY(-110vh) rotate(220deg)}}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}#sky{display:none}}
+.call{flex-wrap:wrap;row-gap:10px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.nums a{padding:11px 2px;border:1.5px solid #f8c1d6;border-radius:30px;background:#fff6fa;color:#8d1d50;font-weight:700;font-size:.85rem;text-align:center;text-decoration:none;white-space:nowrap;position:relative;z-index:1}
+@media(max-width:360px){.nums{grid-template-columns:1fr}}
